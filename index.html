@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Мій перший сайт</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            transition: background 0.5s ease, color 0.5s ease;
+background: linear-gradient(135deg, #667eea, #764ba2);
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+color: white;
+font-family: sans-serif;
+}
+.my-cool-button {
+background-color: #2ecc71;
+color: white;
+padding: 15px 35px;
+font-size: 20px;
+border: none;
+border-radius: 50px;
+cursor: pointer;
+box-shadow: 0 4px #27ae60;
+transition: 0.3s;
+}
+.my-cool-button:hover {
+background-color: #27ae60;
+transform: scale(1.1);
+}
+@keyframes pulse {
+0% { transform: scale(1); box-shadow: 0 4px #27ae60; }
+50% { transform: scale(1.05); box-shadow: 0 10px 20px rgba(46, 204, 113, 0.4); }
+100% { transform: scale(1); box-shadow: 0 4px #27ae60; }
+}
+
+.my-cool-button {
+animation: pulse 2s infinite;
+}
+    </style>
+</head>
+<body>
+    <h1 id="main-title">Мій перший сайт❤</h1>
+    <p>Власна справа</p>
+<button id="theme-toggle" style="margin-bottom: 20px; background: none; border: 1px solid white; color: white; cursor: pointer; padding: 5px 10px; border-radius: 5px;">Змінити тему 🌗</button>
+    <a href="https://www.eway.in.ua" target="_blank"><button class="my-cool-button">Відкрити Easy Way 🚌</button></a>
+    <audio id="click-sound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+    <script>
+        
+let name = prompt("Як тебе звати?");
+let heading = document.querySelector('h1');
+
+// Перевірка: чи ім'я не порожнє і чи не лише пробіли
+if (name && name.trim() !== "") {
+heading.innerText = "Вітаю, " + name.trim() + "! ❤️";
+} else {
+heading.innerText = "Вітаю, Таємничий Гість! 👤";
+}
+
+let button = document.querySelector('.my-cool-button');
+let sound = document.getElementById('click-sound');
+button.addEventListener('click', function() {
+let randomColor = "hsl(" + Math.random() * 360 + ", 70%, 70%)";
+heading.style.color = randomColor;
+sound.play();
+});
+let themeBtn = document.getElementById('theme-toggle');
+let isDark = false;
+
+themeBtn.onclick = function() {
+if (!isDark) {
+document.body.style.background = "linear-gradient(135deg, #2c3e50, #000000)";
+themeBtn.innerText = "Світла тема ☀️";
+} else {
+document.body.style.background = "linear-gradient(135deg, #667eea, #764ba2)";
+themeBtn.innerText = "Темна тема 🌙";
+}
+isDark = !isDark;
+};
+</script>
+</body>
+</html>
